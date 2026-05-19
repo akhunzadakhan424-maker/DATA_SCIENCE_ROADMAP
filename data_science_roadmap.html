@@ -1,0 +1,262 @@
+
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --gap: 14px;
+    --card-r: 10px;
+  }
+  body { font-family: var(--font-sans); }
+  .rm-wrap { padding: 1rem 0 2rem; }
+  .rm-header { text-align: center; margin-bottom: 2rem; }
+  .rm-title { font-size: 20px; font-weight: 500; color: var(--color-text-primary); }
+  .rm-sub { font-size: 13px; color: var(--color-text-secondary); margin-top: 4px; }
+  .phase { margin-bottom: 1.5rem; }
+  .phase-label {
+    font-size: 11px; font-weight: 500; letter-spacing: .06em; text-transform: uppercase;
+    color: var(--color-text-tertiary); margin-bottom: 8px; padding-left: 2px;
+  }
+  .phase-grid { display: grid; gap: var(--gap); }
+  .card {
+    border: 0.5px solid var(--color-border-tertiary);
+    border-radius: var(--card-r);
+    background: var(--color-background-primary);
+    padding: 14px 16px 12px;
+    cursor: pointer;
+    transition: border-color .15s, background .15s;
+  }
+  .card:hover { border-color: var(--color-border-primary); background: var(--color-background-secondary); }
+  .card-head { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+  .card-icon {
+    width: 30px; height: 30px; border-radius: 7px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 15px; flex-shrink: 0;
+  }
+  .card-name { font-size: 13px; font-weight: 500; color: var(--color-text-primary); }
+  .card-chips { display: flex; flex-wrap: wrap; gap: 5px; }
+  .chip {
+    font-size: 11px; padding: 2px 8px; border-radius: 20px;
+    font-weight: 400;
+  }
+  .phase-connector {
+    text-align: center; color: var(--color-text-tertiary);
+    font-size: 18px; margin: -6px 0 4px;
+    user-select: none;
+  }
+
+  /* Phase colors */
+  .p1 .card-icon { background: #E6F1FB; color: #185FA5; }
+  .p2 .card-icon { background: #E1F5EE; color: #0F6E56; }
+  .p3 .card-icon { background: #EEEDFE; color: #534AB7; }
+  .p4 .card-icon { background: #FAEEDA; color: #854F0B; }
+  .p5 .card-icon { background: #FCEBEB; color: #A32D2D; }
+  @media (prefers-color-scheme: dark) {
+    .p1 .card-icon { background: #0C447C; color: #B5D4F4; }
+    .p2 .card-icon { background: #085041; color: #9FE1CB; }
+    .p3 .card-icon { background: #3C3489; color: #CECBF6; }
+    .p4 .card-icon { background: #633806; color: #FAC775; }
+    .p5 .card-icon { background: #791F1F; color: #F7C1C1; }
+  }
+
+  /* Chip colors per phase */
+  .p1 .chip { background: #E6F1FB; color: #185FA5; }
+  .p2 .chip { background: #E1F5EE; color: #0F6E56; }
+  .p3 .chip { background: #EEEDFE; color: #534AB7; }
+  .p4 .chip { background: #FAEEDA; color: #854F0B; }
+  .p5 .chip { background: #FCEBEB; color: #A32D2D; }
+  @media (prefers-color-scheme: dark) {
+    .p1 .chip { background: #042C53; color: #85B7EB; }
+    .p2 .chip { background: #04342C; color: #5DCAA5; }
+    .p3 .chip { background: #26215C; color: #AFA9EC; }
+    .p4 .chip { background: #412402; color: #EF9F27; }
+    .p5 .chip { background: #501313; color: #F09595; }
+  }
+
+  .two-col { grid-template-columns: 1fr 1fr; }
+  .three-col { grid-template-columns: 1fr 1fr 1fr; }
+
+  .timeline-bar {
+    display: flex; align-items: center; gap: 0;
+    border: 0.5px solid var(--color-border-tertiary);
+    border-radius: 30px; overflow: hidden;
+    margin-bottom: 2rem; font-size: 11px;
+  }
+  .tl-seg {
+    flex: 1; text-align: center; padding: 6px 0;
+    font-weight: 500; font-size: 11px;
+    border-right: 0.5px solid var(--color-border-tertiary);
+  }
+  .tl-seg:last-child { border-right: none; }
+  .tl-1 { color: #185FA5; background: #E6F1FB; }
+  .tl-2 { color: #0F6E56; background: #E1F5EE; }
+  .tl-3 { color: #534AB7; background: #EEEDFE; }
+  .tl-4 { color: #854F0B; background: #FAEEDA; }
+  .tl-5 { color: #A32D2D; background: #FCEBEB; }
+  @media (prefers-color-scheme: dark) {
+    .tl-1 { color: #85B7EB; background: #042C53; }
+    .tl-2 { color: #5DCAA5; background: #04342C; }
+    .tl-3 { color: #AFA9EC; background: #26215C; }
+    .tl-4 { color: #EF9F27; background: #412402; }
+    .tl-5 { color: #F09595; background: #501313; }
+  }
+</style>
+
+<div class="rm-wrap">
+  <h2 class="sr-only">Data Science learning roadmap covering foundations through deployment</h2>
+  <div class="rm-header">
+    <div class="rm-title">Data Science Roadmap</div>
+    <div class="rm-sub">From foundations to production — a structured learning path</div>
+  </div>
+
+  <div class="timeline-bar">
+    <div class="tl-seg tl-1">Foundations</div>
+    <div class="tl-seg tl-2">Data Skills</div>
+    <div class="tl-seg tl-3">ML Core</div>
+    <div class="tl-seg tl-4">Advanced ML</div>
+    <div class="tl-seg tl-5">Production</div>
+  </div>
+
+  <!-- Phase 1 -->
+  <div class="phase p1">
+    <div class="phase-label">Phase 1 — Foundations</div>
+    <div class="phase-grid three-col">
+      <div class="card" onclick="sendPrompt('Give me a Python learning plan for data science beginners')">
+        <div class="card-head"><div class="card-icon"><i class="ti ti-brand-python" aria-hidden="true"></i></div><div class="card-name">Python</div></div>
+        <div class="card-chips">
+          <span class="chip">NumPy</span><span class="chip">Pandas</span><span class="chip">OOP</span><span class="chip">Jupyter</span>
+        </div>
+      </div>
+      <div class="card" onclick="sendPrompt('What math topics are essential for data science? Start with linear algebra')">
+        <div class="card-head"><div class="card-icon"><i class="ti ti-math" aria-hidden="true"></i></div><div class="card-name">Math</div></div>
+        <div class="card-chips">
+          <span class="chip">Linear algebra</span><span class="chip">Calculus</span><span class="chip">Probability</span>
+        </div>
+      </div>
+      <div class="card" onclick="sendPrompt('Explain statistics fundamentals every data scientist needs to know')">
+        <div class="card-head"><div class="card-icon"><i class="ti ti-chart-histogram" aria-hidden="true"></i></div><div class="card-name">Statistics</div></div>
+        <div class="card-chips">
+          <span class="chip">Distributions</span><span class="chip">Hypothesis tests</span><span class="chip">Bayes</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="phase-connector">↓</div>
+
+  <!-- Phase 2 -->
+  <div class="phase p2">
+    <div class="phase-label">Phase 2 — Data Skills</div>
+    <div class="phase-grid two-col">
+      <div class="card" onclick="sendPrompt('How do I learn data cleaning and EDA with pandas and matplotlib?')">
+        <div class="card-head"><div class="card-icon"><i class="ti ti-table" aria-hidden="true"></i></div><div class="card-name">Data wrangling & EDA</div></div>
+        <div class="card-chips">
+          <span class="chip">Cleaning</span><span class="chip">Reshaping</span><span class="chip">Missing values</span><span class="chip">Outliers</span>
+        </div>
+      </div>
+      <div class="card" onclick="sendPrompt('What are the best data visualization tools and when should I use each?')">
+        <div class="card-head"><div class="card-icon"><i class="ti ti-chart-bar" aria-hidden="true"></i></div><div class="card-name">Visualization</div></div>
+        <div class="card-chips">
+          <span class="chip">Matplotlib</span><span class="chip">Seaborn</span><span class="chip">Plotly</span><span class="chip">Storytelling</span>
+        </div>
+      </div>
+      <div class="card" onclick="sendPrompt('Teach me SQL for data science from basic queries to window functions')">
+        <div class="card-head"><div class="card-icon"><i class="ti ti-database" aria-hidden="true"></i></div><div class="card-name">SQL & Databases</div></div>
+        <div class="card-chips">
+          <span class="chip">Joins</span><span class="chip">Window functions</span><span class="chip">Aggregations</span>
+        </div>
+      </div>
+      <div class="card" onclick="sendPrompt('What version control and dev workflow should data scientists know?')">
+        <div class="card-head"><div class="card-icon"><i class="ti ti-git-branch" aria-hidden="true"></i></div><div class="card-name">Tools & workflow</div></div>
+        <div class="card-chips">
+          <span class="chip">Git</span><span class="chip">VS Code</span><span class="chip">Virtual envs</span><span class="chip">APIs</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="phase-connector">↓</div>
+
+  <!-- Phase 3 -->
+  <div class="phase p3">
+    <div class="phase-label">Phase 3 — Machine Learning Core</div>
+    <div class="phase-grid three-col">
+      <div class="card" onclick="sendPrompt('Explain supervised learning algorithms I need to master with examples')">
+        <div class="card-head"><div class="card-icon"><i class="ti ti-hierarchy-2" aria-hidden="true"></i></div><div class="card-name">Supervised learning</div></div>
+        <div class="card-chips">
+          <span class="chip">Regression</span><span class="chip">Classification</span><span class="chip">Decision trees</span>
+        </div>
+      </div>
+      <div class="card" onclick="sendPrompt('What unsupervised learning techniques should every data scientist know?')">
+        <div class="card-head"><div class="card-icon"><i class="ti ti-topology-star" aria-hidden="true"></i></div><div class="card-name">Unsupervised learning</div></div>
+        <div class="card-chips">
+          <span class="chip">Clustering</span><span class="chip">PCA</span><span class="chip">Anomaly detection</span>
+        </div>
+      </div>
+      <div class="card" onclick="sendPrompt('How do I properly evaluate and validate machine learning models?')">
+        <div class="card-head"><div class="card-icon"><i class="ti ti-adjustments" aria-hidden="true"></i></div><div class="card-name">Model evaluation</div></div>
+        <div class="card-chips">
+          <span class="chip">Cross-validation</span><span class="chip">Metrics</span><span class="chip">Bias-variance</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="phase-connector">↓</div>
+
+  <!-- Phase 4 -->
+  <div class="phase p4">
+    <div class="phase-label">Phase 4 — Advanced ML</div>
+    <div class="phase-grid two-col">
+      <div class="card" onclick="sendPrompt('How do I get started with deep learning and neural networks using PyTorch or TensorFlow?')">
+        <div class="card-head"><div class="card-icon"><i class="ti ti-brain" aria-hidden="true"></i></div><div class="card-name">Deep learning</div></div>
+        <div class="card-chips">
+          <span class="chip">Neural nets</span><span class="chip">CNNs</span><span class="chip">RNNs</span><span class="chip">PyTorch</span>
+        </div>
+      </div>
+      <div class="card" onclick="sendPrompt('What NLP skills and tools should a data scientist learn today?')">
+        <div class="card-head"><div class="card-icon"><i class="ti ti-message-2" aria-hidden="true"></i></div><div class="card-name">NLP</div></div>
+        <div class="card-chips">
+          <span class="chip">Transformers</span><span class="chip">Embeddings</span><span class="chip">HuggingFace</span>
+        </div>
+      </div>
+      <div class="card" onclick="sendPrompt('Explain feature engineering techniques that improve model performance')">
+        <div class="card-head"><div class="card-icon"><i class="ti ti-settings-2" aria-hidden="true"></i></div><div class="card-name">Feature engineering</div></div>
+        <div class="card-chips">
+          <span class="chip">Selection</span><span class="chip">Encoding</span><span class="chip">Scaling</span><span class="chip">Pipelines</span>
+        </div>
+      </div>
+      <div class="card" onclick="sendPrompt('What is big data engineering in data science — Spark, Kafka, data lakes?')">
+        <div class="card-head"><div class="card-icon"><i class="ti ti-server" aria-hidden="true"></i></div><div class="card-name">Big data & pipelines</div></div>
+        <div class="card-chips">
+          <span class="chip">Spark</span><span class="chip">Airflow</span><span class="chip">Data lakes</span><span class="chip">ETL</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="phase-connector">↓</div>
+
+  <!-- Phase 5 -->
+  <div class="phase p5">
+    <div class="phase-label">Phase 5 — Production & Specialisation</div>
+    <div class="phase-grid three-col">
+      <div class="card" onclick="sendPrompt('How do I deploy machine learning models to production with MLOps?')">
+        <div class="card-head"><div class="card-icon"><i class="ti ti-rocket" aria-hidden="true"></i></div><div class="card-name">MLOps & deployment</div></div>
+        <div class="card-chips">
+          <span class="chip">Docker</span><span class="chip">FastAPI</span><span class="chip">CI/CD</span><span class="chip">Monitoring</span>
+        </div>
+      </div>
+      <div class="card" onclick="sendPrompt('What cloud platforms and tools are important for data scientists?')">
+        <div class="card-head"><div class="card-icon"><i class="ti ti-cloud" aria-hidden="true"></i></div><div class="card-name">Cloud platforms</div></div>
+        <div class="card-chips">
+          <span class="chip">AWS</span><span class="chip">GCP</span><span class="chip">Azure</span><span class="chip">SageMaker</span>
+        </div>
+      </div>
+      <div class="card" onclick="sendPrompt('What data science specialisations exist and how do I choose one?')">
+        <div class="card-head"><div class="card-icon"><i class="ti ti-medal" aria-hidden="true"></i></div><div class="card-name">Specialisation</div></div>
+        <div class="card-chips">
+          <span class="chip">CV</span><span class="chip">Time series</span><span class="chip">RecSys</span><span class="chip">GenAI</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
